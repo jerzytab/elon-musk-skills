@@ -86,15 +86,29 @@ Cut dead weight without destroying what protects the system:
 
 ## Install
 
-**New project:**
-```bash
-curl -o CLAUDE.md [https://raw.githubusercontent.com/](https://raw.githubusercontent.com/)<your-username>/<your-repo>/main/CLAUDE.md
+**Option A: Claude Code Plugin (recommended)**
+
+From within Claude Code, first add the marketplace:
+```
+/plugin marketplace add jerzytab/elon-musk-skills
 ```
 
-**Existing project (append):**
+Then install the plugin:
+```
+/plugin install elon-musk-skills@musk-skills
+```
+
+**Option B: CLAUDE.md (per-project)**
+
+New project:
+```bash
+curl -o CLAUDE.md [https://raw.githubusercontent.com/jerzytab/elon-musk-skills/main/CLAUDE.md](https://raw.githubusercontent.com/jerzytab/elon-musk-skills/main/CLAUDE.md)
+```
+
+Existing project (append):
 ```bash
 echo "" >> CLAUDE.md
-curl [https://raw.githubusercontent.com/](https://raw.githubusercontent.com/)<your-username>/<your-repo>/main/CLAUDE.md >> CLAUDE.md
+curl [https://raw.githubusercontent.com/jerzytab/elon-musk-skills/main/CLAUDE.md](https://raw.githubusercontent.com/jerzytab/elon-musk-skills/main/CLAUDE.md) >> CLAUDE.md
 ```
 
 ## Key Insight
