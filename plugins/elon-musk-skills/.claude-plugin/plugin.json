@@ -1,7 +1,7 @@
 {
   "name": "elon-musk-skills",
   "description": "Behavioral guidelines based on the 5-step engineering algorithm to prevent over-engineering and premature automation",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "jerzytab"
   },
