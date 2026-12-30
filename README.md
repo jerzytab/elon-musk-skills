@@ -102,13 +102,13 @@ Then install the plugin:
 
 New project:
 ```bash
-curl -o CLAUDE.md [https://raw.githubusercontent.com/jerzytab/elon-musk-skills/main/CLAUDE.md](https://raw.githubusercontent.com/jerzytab/elon-musk-skills/main/CLAUDE.md)
+curl -o CLAUDE.md https://raw.githubusercontent.com/jerzytab/elon-musk-skills/main/CLAUDE.md
 ```
 
 Existing project (append):
 ```bash
 echo "" >> CLAUDE.md
-curl [https://raw.githubusercontent.com/jerzytab/elon-musk-skills/main/CLAUDE.md](https://raw.githubusercontent.com/jerzytab/elon-musk-skills/main/CLAUDE.md) >> CLAUDE.md
+curl https://raw.githubusercontent.com/jerzytab/elon-musk-skills/main/CLAUDE.md >> CLAUDE.md
 ```
 
 ## Key Insight

@@ -5,6 +5,8 @@
   "author": {
     "name": "jerzytab"
   },
+  "homepage": "https://github.com/jerzytab/elon-musk-skills",
+  "repository": "https://github.com/jerzytab/elon-musk-skills",
   "license": "MIT",
   "keywords": ["guidelines", "best-practices", "coding", "musk-algorithm", "simplicity"],
   "skills": ["./skills/musk-algorithm"]
