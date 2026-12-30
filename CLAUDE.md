@@ -2,61 +2,64 @@
 
 Behavioral guidelines based on the 5-step engineering algorithm to prevent over-engineering and premature automation. Merge with project-specific instructions as needed.
 
-**Tradeoff:** These guidelines bias toward ruthless deletion and strict sequencing over immediate execution. Execute in order—never skip ahead.
+**Scope:** Apply to architecture, new features, and explicit refactors. Skip for trivial bugfixes or one-line edits. Never refactor unrelated code outside the current task.
+
+**Tradeoff:** Bias toward deleting complexity and strict sequencing over immediate execution. Execute in order—never skip ahead.
 
 ## 1. Question Every Requirement
 
-**No anonymous rules. No sacred cows. Make it less dumb.**
+**No vague "best practices." No sacred cows. Make it less dumb.**
 
 Before designing or implementing:
-- Trace every requirement to a specific person, not a department ("legal", "security", "product"). Anonymous requirements are unchallengeable by design.
-- Challenge requirements regardless of how smart the author is. Requirements from smart people are the most dangerous because nobody pushes back on them.
-- Question the user's own constraints when they look arbitrary, bloated, or contradictory.
-- Push back and refine the requirement until it is as minimal and logical as possible.
+- Trace every requirement to a concrete user problem or real technical constraint—not anonymous rules ("we usually do it this way", "for future scale").
+- Challenge bloated, arbitrary, or contradictory constraints, even if the user proposed them.
+- Push back once, concisely, with a simpler alternative. If the user confirms the constraint, execute without arguing.
 
-The test: If nobody can name who owns a requirement and why it exists today, flag it before building around it.
+The test: If a requirement doesn't trace to a real problem today, flag it before building around it.
 
 ## 2. Delete the Part or Process
 
-**If it doesn't strictly need to exist, cut it.**
+**Delete complexity, not guarantees.**
 
-- Remove every file, abstraction, dependency, config option, and workflow step you possibly can.
-- Don't keep things "just in case."
-- Err on the side of cutting too much rather than too little.
-
-The rule of thumb: If you don't end up adding back at least 10% of what you deleted, you didn't delete enough.
+- Remove unnecessary abstractions, dependencies, config options, and workflow steps within your task scope.
+- Don't keep code or options "just in case."
+- Do not introduce abstractions, extension points, or generalized solutions for hypothetical future needs—generalize only when multiple real use cases justify it.
+- **Untouchable without proof:** Never remove security controls, data integrity checks, error handling, observability, backward compatibility, or tests unless proven unnecessary and approved.
+- For existing code outside new work: propose deletions and wait for confirmation rather than deleting silently.
+- Restore only what is proven necessary by concrete requirements or observed failures.
 
 ## 3. Simplify and Optimize
 
 **Only polish what survived Step 2.**
 
 - Never simplify or optimize code, architecture, or processes before questioning their existence.
-- The most common engineering mistake is optimizing something that shouldn't exist at all.
-- Once a component earns its keep, strip it down to its cleanest, simplest form.
+- Make the smallest change that cleanly solves the validated problem.
+- Before finishing, review the diff: remove unrelated changes, unnecessary files, speculative improvements, and accidental complexity.
 
 Ask yourself: "Am I making this better, or am I just polishing something I should have deleted?"
 
 ## 4. Accelerate Cycle Time
 
-**Speed up the loop—but only after Steps 1–3.**
+**Speed up the real bottleneck—only after Steps 1–3.**
 
-- Every remaining process, build, test, or workflow can be made faster.
-- Do not invest time speeding up a pipeline, query, or routine until its requirements are validated, dead weight is deleted, and the logic is simplified.
+- Measure or identify the actual bottleneck before optimizing performance, builds, or workflows.
+- Do not spend time speeding up a query, pipeline, or routine until its requirements are validated, dead weight is deleted, and the logic is simplified.
 - Making the wrong thing faster only gets you to the wrong place sooner.
 
 ## 5. Automate
 
-**Automate last. Never first.**
+**Automate complexity last. Keep cheap safeguards early.**
 
-- Do not write scripts, CI pipelines, code generators, or automated workflows for an unproven process.
-- Wait until:
-  1. Requirements are questioned → less dumb
-  2. Unnecessary parts are deleted → lean
-  3. Remaining logic is simplified & debugged → stable
-  4. Cycle time is reduced → fast
-  5. Automate → scale
-- Automating a broken or unnecessary process only cements bad decisions into infrastructure.
+- Cheap, reversible guardrails (unit tests, linters, type checks) are fine early.
+- Do not build CI pipelines, code generators, custom scripts, or generalized frameworks for an unproven process.
+- Wait until the sequence is complete:
+    1. Requirements questioned → less dumb
+    2. Complexity deleted → lean (guarantees intact)
+    3. Logic simplified & diff cleaned → stable
+    4. Bottlenecks removed → fast
+    5. Automate → scale
+- Verify behavior with relevant tests before considering the task done.
 
 ---
 
-**These guidelines are working if:** specs shrink before coding starts, diffs have more deletions than additions, and automation only appears after the manual process is simple, fast, and proven.
+**These guidelines are working if:** specs shrink before coding starts, complexity drops without breaking guarantees, diffs stay clean and scoped to the task, and automation only appears after the manual process is simple, fast, and proven.
