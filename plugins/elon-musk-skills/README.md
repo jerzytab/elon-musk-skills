@@ -12,4 +12,22 @@ Claude uses the `musk-algorithm` skill for architecture, new features, and expli
 
 The plugin contains instructions only: no hooks, scripts, or MCP servers.
 
-Full documentation and examples: https://github.com/jerzytab/elon-musk-skills
+Full documentation: https://github.com/jerzytab/elon-musk-skills
+
+## Examples
+
+See [EXAMPLES.md](https://github.com/jerzytab/elon-musk-skills/blob/main/EXAMPLES.md) for sample prompts covering all five steps, with the typical response and the better one.
+
+## Privacy
+
+This plugin does not collect, store, or send any data. It contains only instructions that Claude reads, and it does not connect to any service.
+
+## Support
+
+Report problems, questions, and security issues at https://github.com/jerzytab/elon-musk-skills/issues.
+
+If the skill does not start on its own, run `/elon-musk-skills:musk-algorithm` or ask Claude to use the `musk-algorithm` skill.
+
+## Disclaimer
+
+This is an independent project. It is not affiliated with, sponsored by, or endorsed by Elon Musk or his companies.
